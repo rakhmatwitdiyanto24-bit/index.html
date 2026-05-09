@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Mystery Box 3D | CAD Teknik - Rakhmat Witdiyanto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --blue-sky: #5BC8F5;
+      --blue-deep: #3AA8E0;
+      --orange: #FF7C2A;
+      --orange-dark: #E5601A;
+      --yellow: #FFD93D;
+      --green: #4CAF50;
+      --pink: #FF6B9D;
+      --purple: #9B59B6;
+      --cyan: #00BCD4;
+      --white: #FFFFFF;
+      --card-shadow: 0 8px 0px rgba(0,0,0,0.25);
+      --card-shadow-hover: 0 12px 0px rgba(0,0,0,0.3);
+      --bg-class: #F5E6C8;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #87CEEB 0%, #B0E0FF 60%, #D4F0FF 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ====== TOP NAV ====== */
+    .top-nav {
+      background: linear-gradient(90deg, #6C3FC8, #9B5DE5);
+      padding: 0 1.5rem;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .nav-brand {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--yellow);
+      padding: 0.9rem 1.2rem 0.9rem 0;
+      border-right: 2px solid rgba(255,255,255,0.2);
+      margin-right: 0.8rem;
+      white-space: nowrap;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    }
+    .nav-tabs { display: flex; gap: 4px; }
+    .nav-tab {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      border-radius: 10px 10px 0 0;
+      transition: all 0.2s;
+      white-space: nowrap;
+      margin-top: 8px;
+    }
+    .nav-tab:hover { background: rgba(255,255,255,0.25); color: white; }
+    .nav-tab.active {
+      background: white;
+      color: #6C3FC8;
+      box-shadow: 0 -3px 0 var(--yellow) inset;
+    }
+    .nav-tab .tab-num {
+      display: inline-flex;
+      width: 22px; height: 22px;
+      align-items: center; justify-content: center;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 900;
+      margin-right: 5px;
+      background: rgba(0,0,0,0.15);
+    }
+    .nav-tab.active .tab-num { background: #6C3FC8; color: white; }
+
+    /* ====== PAGE SECTIONS ====== */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    /* ====== PAGE 1: TUJUAN PEMBELAJARAN - Blooket Style ====== */
+    #page1 {
+      background: linear-gradient(180deg, #5DADE2 0%, #AED6F1 50%, #D6EAF8 100%);
+      min-height: calc(100vh - 56px);
+      padding: 2rem 1.5rem;
+    }
+
+    .blooket-hero {
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-bottom: 2rem;
+    }
+    .blooket-hero .game-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: #333;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      padding: 8px 24px;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    }
+    .blooket-hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: white;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.2), 0 0 30px rgba(255,255,255,0.3);
+      margin-bottom: 0.6rem;
+    }
+    .blooket-hero p {
+      color: rgba(255,255,255,0.9);
+      font-size: 1rem;
+      font-weight: 600;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Stats row - Blooket podium style */
+    .stats-podium {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      padding: 0 1rem;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: var(--orange);
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--card-shadow);
+      min-width: 140px;
+      border: 3px solid rgba(255,255,255,0.4);
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-4px); }
+    .stat-card .rank-badge {
+      position: absolute;
+      top: -16px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--yellow);
+      color: black;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+    .stat-card .stat-icon { font-size: 2.2rem; margin-bottom: 8px; }
+    .stat-card .stat-value {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.6rem;
+      color: white;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-card .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 700;
+    }
+    .stat-card.tall { transform: scale(1.08); }
+    .stat-card.tall:hover { transform: scale(1.08) translateY(-4px); }
+    .stat-card.c1 { background: linear-gradient(135deg, #FF6B9D, #E91E8C); }
+    .stat-card.c2 { background: linear-gradient(135deg, #FF7C2A, #E55A00); }
+    .stat-card.c3 { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+    .stat-card.c4 { background: linear-gradient(135deg, #3B82F6, #1565C0); }
+    .stat-card.c5 { background: linear-gradient(135deg, #9B59B6, #6A1B9A); }
+
+    /* Section cards - colorful blooket style */
+    .blooket-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.12), 0 2px 20px rgba(0,0,0,0.08);
+      border: 2px solid rgba(0,0,0,0.06);
+    }
+    .blooket-card-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px dashed #E5E7EB;
+    }
+
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .tp-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 1rem;
+      background: #F8FAFF;
+      border-radius: 1rem;
+      border-left: 4px solid var(--blue-deep);
+      transition: 0.2s;
+    }
+    .tp-item:nth-child(2n) { border-left-color: var(--orange); }
+    .tp-item:nth-child(3n) { border-left-color: var(--green); }
+    .tp-item:hover { transform: translateX(3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .tp-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .tp-text strong { display: block; font-size: 0.88rem; margin-bottom: 3px; color: #1A1A2E; font-weight: 800; }
+    .tp-text span { font-size: 0.75rem; color: #555; line-height: 1.5; }
+
+    .cp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .cp-item {
+      background: #F8FAFF;
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      border: 2px solid #E8EEFF;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: 0.2s;
+    }
+    .cp-item:hover { border-color: #9B59B6; box-shadow: 0 4px 12px rgba(155,89,182,0.15); }
+    .cp-badge {
+      background: linear-gradient(135deg, #9B59B6, #6C3FC8);
+      border-radius: 10px;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.85rem; color: white; flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+    }
+    .cp-text strong { display: block; font-size: 0.85rem; margin-bottom: 3px; font-weight: 800; }
+    .cp-text span { font-size: 0.72rem; color: #666; }
+
+    .tools-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .tool-chip {
+      background: linear-gradient(135deg, #EEF2FF, #F0FFF4);
+      border: 2px solid #C7D2FE;
+      border-radius: 2rem;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4338CA;
+    }
+
+    .assessment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .assess-card {
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      text-align: center;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+      border: 2px solid rgba(255,255,255,0.6);
+      transition: transform 0.2s;
+    }
+    .assess-card:hover { transform: translateY(-3px); }
+    .assess-card:nth-child(1) { background: linear-gradient(135deg, #FF7C2A, #FF5500); color: white; }
+    .assess-card:nth-child(2) { background: linear-gradient(135deg, #4CAF50, #2E7D32); color: white; }
+    .assess-card:nth-child(3) { background: linear-gradient(135deg, #3B82F6, #1565C0); color: white; }
+    .assess-card:nth-child(4) { background: linear-gradient(135deg, #FF6B9D, #C2185B); color: white; }
+    .assess-pct {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+    }
+    .assess-label { font-size: 0.75rem; margin-top: 4px; font-weight: 700; opacity: 0.9; }
+    .assess-icon { font-size: 1.8rem; margin-bottom: 6px; }
+
+    /* ====== PAGE 2: PANDUAN - Open The Box Style ====== */
+    #page2 {
+      background: linear-gradient(180deg, #87CEEB 0%, #B8D4E8 40%, #E8C99A 100%);
+      min-height: calc(100vh - 56px);
+      padding: 0;
+    }
+
+    /* Classroom background */
+    .classroom-bg {
+      background:
+        radial-gradient(ellipse at 50% 100%, #D4A574 0%, #C8955A 30%, transparent 70%),
+        linear-gradient(180deg, #87CEEB 0%, #9EC5E0 35%, #EDD5A3 55%, #D4A574 100%);
+      min-height: calc(100vh - 56px);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .classroom-bg::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 35%;
+      background: linear-gradient(180deg, transparent, #C8955A55, #A0703055);
+      pointer-events: none;
+    }
+
+    /* Decorations */
+    .bunting {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bunting-flag {
+      width: 40px; height: 35px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      margin: 0 2px;
+      opacity: 0.85;
+    }
+
+    .otb-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: #2C3E50;
+      text-align: center;
+      margin: 60px 0 0.3rem;
+      text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+    }
+    .otb-subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5A6A7A;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Open The Box grid - card style */
+    .otb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .otb-card {
+      aspect-ratio: 1 / 1.1;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.25), 0 2px 12px rgba(0,0,0,0.15);
+      border: 3px solid rgba(255,255,255,0.6);
+    }
+    .otb-card::after {
+      content: '';
+      position: absolute;
+      bottom: 6px; right: 8px;
+      width: 20px; height: 20px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 3px 0 3px 0;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+    .otb-card:hover:not(.taken) {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 12px 0 rgba(0,0,0,0.25), 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .otb-card.taken {
+      opacity: 0.6;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+    .otb-card .card-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.5rem;
+      color: #2C3E50;
+      text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .otb-card .card-taken-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #2C3E50;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    /* Card colors cycling like Blooket Open The Box */
+    .otb-card:nth-child(4n+1) { background: linear-gradient(160deg, #FF8C42, #FF6B1A); }
+    .otb-card:nth-child(4n+2) { background: linear-gradient(160deg, #FFD93D, #FFB800); }
+    .otb-card:nth-child(4n+3) { background: linear-gradient(160deg, #6BCB77, #4CAF50); }
+    .otb-card:nth-child(4n+4) { background: linear-gradient(160deg, #4D96FF, #2979FF); }
+    .otb-card:nth-child(5) { background: linear-gradient(160deg, #FF6B9D, #E91E8C); }
+    .otb-card:nth-child(6) { background: linear-gradient(160deg, #FF8C42, #FF6B1A); }
+    .otb-card:nth-child(7) { background: linear-gradient(160deg, #FFD93D, #FFB800); }
+    .otb-card:nth-child(8) { background: linear-gradient(160deg, #6BCB77, #4CAF50); }
+    .otb-card:nth-child(9) { background: linear-gradient(160deg, #4D96FF, #2979FF); }
+    .otb-card:nth-child(10) { background: linear-gradient(160deg, #FF6B9D, #E91E8C); }
+    .otb-card:nth-child(11) { background: linear-gradient(160deg, #FF8C42, #FF6B1A); }
+    .otb-card:nth-child(12) { background: linear-gradient(160deg, #FFD93D, #FFB800); }
+    .otb-card:nth-child(13) { background: linear-gradient(160deg, #9B59B6, #7B2FBE); }
+
+    /* Guide steps in a playful card layout */
+    .guide-steps-wrap {
+      max-width: 860px;
+      margin: 0 auto 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .guide-steps-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      color: #2C3E50;
+      text-align: center;
+      margin-bottom: 1rem;
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+    }
+    .guide-steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.8rem;
+    }
+    .guide-step-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.12);
+      border: 2px solid rgba(0,0,0,0.06);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: 0.2s;
+    }
+    .guide-step-card:hover { transform: translateY(-3px); }
+    .gs-num {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+    }
+    .gs-num.c1 { background: #FF7C2A; }
+    .gs-num.c2 { background: #FFD93D; color: #333; }
+    .gs-num.c3 { background: #4CAF50; }
+    .gs-num.c4 { background: #4D96FF; }
+    .gs-num.c5 { background: #FF6B9D; }
+    .gs-num.c6 { background: #9B59B6; }
+    .gs-num.c7 { background: #FF7C2A; }
+    .gs-num.c8 { background: #4CAF50; }
+    .gs-content strong { display: block; font-size: 0.82rem; margin-bottom: 3px; font-weight: 800; color: #1A1A2E; }
+    .gs-content p { font-size: 0.72rem; color: #555; line-height: 1.5; }
+    .gs-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+    .tag-guru { background: #D4EDDA; color: #155724; }
+    .tag-siswa { background: #CCE5FF; color: #004085; }
+    .tag-all { background: #FFF3CD; color: #856404; }
+
+    /* Scoring table */
+    .scoring-wrap {
+      max-width: 860px;
+      margin: 0 auto 2rem;
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 2;
+    }
+    .scoring-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: #2C3E50;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .scoring-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .scoring-table th {
+      background: linear-gradient(135deg, #6C3FC8, #9B5DE5);
+      padding: 10px 14px;
+      text-align: left;
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+    }
+    .scoring-table th:first-child { border-radius: 8px 0 0 8px; }
+    .scoring-table th:last-child { border-radius: 0 8px 8px 0; }
+    .scoring-table td { padding: 10px 14px; border-bottom: 1px solid #F0F0F0; font-weight: 600; }
+    .scoring-table tr:last-child td { border-bottom: none; }
+    .scoring-table tr:nth-child(even) td { background: #F8F8FF; }
+    .scoring-table tr:hover td { background: #EEF2FF; }
+    .bonus-chip {
+      display: inline-block;
+      background: linear-gradient(135deg, #FF7C2A, #FF5500);
+      color: white;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+    }
+
+    .start-btn-wrap {
+      text-align: center;
+      margin: 1.5rem 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .btn-start-game {
+      background: linear-gradient(135deg, #FF7C2A, #FF5500);
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+      transition: all 0.15s;
+      letter-spacing: 0.5px;
+    }
+    .btn-start-game:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 rgba(0,0,0,0.2);
+    }
+    .btn-start-game:active { transform: translateY(2px); box-shadow: 0 3px 0 rgba(0,0,0,0.2); }
+
+    /* ====== PAGE 3: GAME - Open The Box Style ====== */
+    #page3 {
+      background: linear-gradient(180deg, #87CEEB 0%, #B8D4E8 40%, #E8C99A 100%);
+      min-height: calc(100vh - 56px);
+      padding: 0;
+    }
+
+    .game-classroom {
+      background:
+        radial-gradient(ellipse at 50% 100%, #D4A574 0%, #C8955A 30%, transparent 70%),
+        linear-gradient(180deg, #87CEEB 0%, #9EC5E0 35%, #EDD5A3 55%, #D4A574 100%);
+      min-height: calc(100vh - 56px);
+      padding: 1rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Rules strip */
+    .rules-strip {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 1.2rem;
+      padding: 1rem 1.4rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+      border: 2px solid rgba(255,255,255,0.7);
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .rules-strip-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.9rem;
+      color: #6C3FC8;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rules-row-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.5rem;
+    }
+    .rule-pill {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #333;
+      background: #F8F0FF;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-left: 3px solid #9B5DE5;
+    }
+    .rule-pill .rn { font-weight: 900; color: #6C3FC8; min-width: 18px; }
+
+    /* Group panel */
+    .group-bar {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 1.2rem;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .group-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #2C3E50;
+    }
+    .group-select-wrap select {
+      background: #F0F4FF;
+      border: 2px solid #C7D2FE;
+      color: #2C3E50;
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .group-status {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: #D4EDDA;
+      color: #155724;
+    }
+    .btn-reset-game {
+      background: linear-gradient(135deg, #E74C3C, #C0392B);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.85rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      transition: all 0.15s;
+    }
+    .btn-reset-game:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.2); }
+    .btn-reset-game:active { transform: translateY(1px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+
+    /* "Tap one to open" label */
+    .tap-label {
+      text-align: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: #2C3E50;
+      margin-bottom: 0.8rem;
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Main game grid */
+    .game-box-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      max-width: 900px;
+      margin: 0 auto 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Override otb-card for game */
+    #game-grid .otb-card .card-num { font-size: 2.8rem; }
+
+    .legend-bar {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #5A6A7A;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+    .legend-bar span {
+      background: rgba(255,255,255,0.7);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ====== MODAL ====== */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+      z-index: 9999;
+    }
+    .modal-overlay.active { visibility: visible; opacity: 1; }
+    .modal-box {
+      background: white;
+      max-width: 640px;
+      width: 92%;
+      border-radius: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 8px 0 rgba(0,0,0,0.15);
+      transform: scale(0.94);
+      transition: transform 0.2s;
+      overflow: hidden;
+    }
+    .active .modal-box { transform: scale(1); }
+    .modal-header {
+      background: linear-gradient(135deg, #6C3FC8, #9B5DE5);
+      padding: 1.2rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: white;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    }
+    .close-modal {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      transition: 0.2s;
+    }
+    .close-modal:hover { background: rgba(255,255,255,0.35); }
+    .modal-body { padding: 1.5rem; }
+    .modal-group-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #FF7C2A, #FF5500);
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+    }
+    .spec-block {
+      background: #F8F0FF;
+      border-left: 4px solid #9B5DE5;
+      border-radius: 0 1rem 1rem 0;
+      padding: 1rem 1.2rem;
+      margin: 0.8rem 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #2C3E50;
+      line-height: 1.7;
+    }
+    .bonus-label {
+      background: linear-gradient(135deg, #FF7C2A, #FF5500);
+      color: white;
+      border-radius: 1rem;
+      padding: 0.8rem 1.2rem;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      text-align: center;
+      margin: 0.8rem 0;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+    }
+    .modal-textarea {
+      width: 100%;
+      background: #F8FAFF;
+      border: 2px solid #C7D2FE;
+      border-radius: 1rem;
+      padding: 1rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      color: #2C3E50;
+      margin: 0.8rem 0;
+      resize: vertical;
+    }
+    .modal-textarea:focus { outline: none; border-color: #9B5DE5; }
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .btn-modal-cancel {
+      background: #F3F4F6;
+      border: 2px solid #E5E7EB;
+      padding: 9px 22px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: #555;
+      transition: 0.2s;
+    }
+    .btn-modal-cancel:hover { background: #E5E7EB; }
+    .btn-modal-submit {
+      background: linear-gradient(135deg, #6C3FC8, #9B5DE5);
+      border: none;
+      padding: 9px 24px;
+      border-radius: 30px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.9rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      transition: all 0.15s;
+    }
+    .btn-modal-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.2); }
+    .feedback-msg {
+      border-radius: 0.8rem;
+      padding: 8px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: none;
+      margin: 6px 0;
+    }
+
+    @media (max-width: 680px) {
+      .game-box-grid, .otb-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-brand { display: none; }
+      .nav-tab { padding: 0.7rem 0.7rem; font-size: 0.72rem; }
+      .stats-podium { gap: 0.6rem; }
+    }
+    @media (max-width: 440px) {
+      .game-box-grid, .otb-grid { grid-template-columns: repeat(3, 1fr); }
+      .otb-card .card-num { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-brand">📦 MYSTERY BOX 3D</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('page1', this)">
+        <span class="tab-num">1</span>Tujuan Pembelajaran
+      </button>
+      <button class="nav-tab" onclick="showPage('page2', this)">
+        <span class="tab-num">2</span>Panduan Permainan
+      </button>
+      <button class="nav-tab" onclick="showPage('page3', this)">
+        <span class="tab-num">3</span>Mystery Box Game
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== PAGE 1: TUJUAN PEMBELAJARAN ===================== -->
+<div id="page1" class="page-section active">
+  <div class="blooket-hero">
+    <div class="game-badge">✦ CAD / GAMBAR TEKNIK 3D by Rakhmat Witdiyanto  ✦</div>
+    <h1>Tujuan Pembelajaran</h1>
+    <p>Peserta didik merancang & memodelkan objek 3D teknik menggunakan Autodesk Inventor berdasarkan spesifikasi dimensi.</p>
+  </div>
+
+  <!-- Stats Podium - Blooket style -->
+  <div class="stats-podium">
+    <div class="stat-card c1" style="height: 130px;">
+      <div class="rank-badge">🏫 Mata Pelajaran</div>
+      <div class="stat-icon">📐</div>
+      <div class="stat-value" style="font-size:1rem;">CAD 3D</div>
+      <div class="stat-label">Gambar Teknik</div>
+    </div>
+    <div class="stat-card c2 tall" style="height: 150px;">
+      <div class="rank-badge">🛠️ Software</div>
+      <div class="stat-icon">💻</div>
+      <div class="stat-value" style="font-size:0.9rem;">Autodesk</div>
+      <div class="stat-label">Inventor</div>
+    </div>
+    <div class="stat-card c3 tall" style="height: 160px;">
+      <div class="rank-badge">📦 Soal Tersedia</div>
+      <div class="stat-icon">🎁</div>
+      <div class="stat-value">13</div>
+      <div class="stat-label">Mystery Box</div>
+    </div>
+    <div class="stat-card c4 tall" style="height: 150px;">
+      <div class="rank-badge">🎯 Metode</div>
+      <div class="stat-icon">🎮</div>
+      <div class="stat-value" style="font-size:0.9rem;">Game</div>
+      <div class="stat-label">Based Learning</div>
+    </div>
+    <div class="stat-card c5" style="height: 130px;">
+      <div class="rank-badge">👥 Model Belajar</div>
+      <div class="stat-icon">🤝</div>
+      <div class="stat-value" style="font-size:0.95rem;">Kelompok</div>
+      <div class="stat-label">2+ siswa</div>
+    </div>
+  </div>
+
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 0 2rem;">
+
+    <!-- Tujuan Pembelajaran -->
+    <div class="blooket-card">
+      <div class="blooket-card-title" style="color: #3B82F6;">🎯 Tujuan Pembelajaran Utama</div>
+      <div class="tp-grid">
+        <div class="tp-item">
+          <div class="tp-icon">🧱</div>
+          <div class="tp-text">
+            <strong>Membuat Sketsa 2D Dasar</strong>
+            <span>Peserta didik mampu membuat sketch dasar (rectangle, circle, polygon) sebagai dasar pemodelan 3D pada Autodesk Inventor.</span>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-icon">📐</div>
+          <div class="tp-text">
+            <strong>Menerapkan Fitur Extrude</strong>
+            <span>Menggunakan fitur Extrude (Join/Cut) untuk membuat bentuk solid 3D dan lubang sesuai dimensi yang ditentukan.</span>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-icon">🔩</div>
+          <div class="tp-text">
+            <strong>Membuat Poros Bertingkat (Revolve)</strong>
+            <span>Membuat as/poros bertingkat (stepped shaft) menggunakan fitur Revolve dengan dimensi diameter dan panjang bertahap.</span>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-icon">🔘</div>
+          <div class="tp-text">
+            <strong>Membuat Fitur Fillet & Chamfer</strong>
+            <span>Menerapkan fitur Fillet pada sudut-sudut benda untuk menghasilkan profil benda teknik yang realistis.</span>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-icon">📏</div>
+          <div class="tp-text">
+            <strong>Membaca & Menginterpretasi Dimensi</strong>
+            <span>Mampu membaca instruksi dimensi teknik (panjang, lebar, tinggi, diameter, kedalaman) dan menerapkannya dalam model 3D.</span>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-icon">🧩</div>
+          <div class="tp-text">
+            <strong>Kombinasi Fitur (Multi-Feature Modeling)</strong>
+            <span>Mengombinasikan berbagai fitur (Extrude, Hole, Fillet, Revolve) dalam satu part untuk membuat model 3D kompleks.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capaian Kompetensi -->
+    <div class="blooket-card">
+      <div class="blooket-card-title" style="color: #9B59B6;">📋 Capaian Kompetensi</div>
+      <div class="cp-grid">
+        <div class="cp-item"><div class="cp-badge">C1</div><div class="cp-text"><strong>Mengingat</strong><span>Menyebutkan nama fitur-fitur dasar pada Autodesk Inventor (Extrude, Revolve, Fillet, Hole)</span></div></div>
+        <div class="cp-item"><div class="cp-badge">C2</div><div class="cp-text"><strong>Memahami</strong><span>Menjelaskan fungsi masing-masing fitur dalam pemodelan solid 3D teknik mesin</span></div></div>
+        <div class="cp-item"><div class="cp-badge">C3</div><div class="cp-text"><strong>Menerapkan</strong><span>Menggunakan fitur CAD untuk membuat benda sesuai spesifikasi dimensi yang diberikan</span></div></div>
+        <div class="cp-item"><div class="cp-badge">C4</div><div class="cp-text"><strong>Menganalisis</strong><span>Menentukan urutan fitur yang tepat untuk membangun model 3D yang kompleks secara efisien</span></div></div>
+        <div class="cp-item"><div class="cp-badge">C5</div><div class="cp-text"><strong>Mengevaluasi</strong><span>Memeriksa kesesuaian dimensi model hasil pembuatan dengan spesifikasi soal yang diberikan</span></div></div>
+        <div class="cp-item"><div class="cp-badge">C6</div><div class="cp-text"><strong>Mencipta</strong><span>Menghasilkan model 3D berkualitas teknis yang dapat digunakan sebagai referensi gambar kerja</span></div></div>
+      </div>
+    </div>
+
+    <!-- Alat & Sumber -->
+    <div class="blooket-card">
+      <div class="blooket-card-title" style="color: #4CAF50;">🛠️ Alat & Sumber Belajar</div>
+      <div class="tools-row">
+        <div class="tool-chip">💻 Laptop / PC dengan Autodesk Inventor</div>
+        <div class="tool-chip">🖱️ Mouse (direkomendasikan)</div>
+        <div class="tool-chip">📺 Proyektor / Layar Presentasi</div>
+        <div class="tool-chip">📝 Kertas & Alat Tulis</div>
+        <div class="tool-chip">⏱️ Timer Kelas</div>
+        <div class="tool-chip">🌐 Aplikasi Mystery Box (halaman ini)</div>
+      </div>
+    </div>
+
+    <!-- Penilaian -->
+    <div class="blooket-card">
+      <div class="blooket-card-title" style="color: #FF7C2A;">📊 Komponen Penilaian</div>
+      <div class="assessment-grid">
+        <div class="assess-card">
+          <div class="assess-icon">🎯</div>
+          <div class="assess-pct">40%</div>
+          <div class="assess-label">Ketepatan Dimensi Model 3D</div>
+        </div>
+        <div class="assess-card">
+          <div class="assess-icon">⚙️</div>
+          <div class="assess-pct">30%</div>
+          <div class="assess-label">Penggunaan Fitur CAD yang Tepat</div>
+        </div>
+        <div class="assess-card">
+          <div class="assess-icon">⚡</div>
+          <div class="assess-pct">20%</div>
+          <div class="assess-label">Kecepatan & Efisiensi Pengerjaan</div>
+        </div>
+        <div class="assess-card">
+          <div class="assess-icon">🤝</div>
+          <div class="assess-pct">10%</div>
+          <div class="assess-label">Kerja Sama Tim & Sikap</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== PAGE 2: PANDUAN ===================== -->
+<div id="page2" class="page-section">
+  <div class="classroom-bg">
+    <!-- Bunting decoration -->
+    <div class="bunting">
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#FF6B9D;"></div>
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#9B59B6;"></div>
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#FF6B9D;"></div>
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#9B59B6;"></div>
+    </div>
+
+    <div class="otb-title">📦 Panduan Mystery Box CAD 3D</div>
+    <div class="otb-subtitle">Game-based learning berbasis Open The Box · Autodesk Inventor</div>
+
+    <!-- Preview cards (static, decorative) -->
+    <div class="otb-grid" style="pointer-events:none; opacity:0.85; margin-bottom: 2rem;">
+      <div class="otb-card"><div class="card-num">1</div></div>
+      <div class="otb-card"><div class="card-num">2</div></div>
+      <div class="otb-card"><div class="card-num">3</div></div>
+      <div class="otb-card"><div class="card-num">4</div></div>
+      <div class="otb-card"><div class="card-num">5</div></div>
+      <div class="otb-card"><div class="card-num">6</div></div>
+      <div class="otb-card"><div class="card-num">7</div></div>
+      <div class="otb-card" style="opacity:0.5; filter:grayscale(0.5);"><div class="card-num">🔒</div><div class="card-taken-label">Sudah diambil</div></div>
+    </div>
+
+    <!-- Alur Permainan -->
+    <div class="guide-steps-wrap">
+      <div class="guide-steps-title">🔄 Alur Permainan (8 Langkah)</div>
+      <div class="guide-steps-row">
+        <div class="guide-step-card">
+          <div class="gs-num c1">1</div>
+          <div class="gs-content">
+            <strong>Pembentukan Kelompok</strong>
+            <p>Siswa membentuk 13 kelompok, masing-masing minimal 2 orang. Tulis nama kelompok & anggota di kertas.</p>
+            <span class="gs-tag tag-siswa">SISWA</span>
+          </div>
+        </div>
+        <div class="guide-step-card">
+          <div class="gs-num c2">2</div>
+          <div class="gs-content">
+            <strong>Kumpulkan Kertas</strong>
+            <p>Kertas nama kelompok diserahkan kepada guru untuk digunakan sebagai undian urutan maju.</p>
+            <span class="gs-tag tag-all">SEMUA</span>
+          </div>
+        </div>
+        <div class="guide-step-card">
+          <div class="gs-num c3">3</div>
+          <div class="gs-content">
+            <strong>Guru Mengacak Urutan</strong>
+            <p>Guru mengocok kertas nama kelompok untuk menentukan urutan maju memilih kotak misteri.</p>
+            <span class="gs-tag tag-guru">GURU</span>
+          </div>
+        </div>
+        <div class="guide-step-card">
+          <div class="gs-num c4">4</div>
+          <div class="gs-content">
+            <strong>Perwakilan Maju & Pilih</strong>
+            <p>Kelompok yang dipanggil mengirim perwakilan ke depan untuk memilih 1 dari 13 kotak misteri.</p>
+            <span class="gs-tag tag-siswa">SISWA</span>
+          </div>
+        </div>
+        <div class="guide-step-card">
+          <div class="gs-num c5">5</div>
+          <div class="gs-content">
+            <strong>Buka Kotak → Salin Soal</strong>
+            <p>Layar tampilkan spesifikasi soal CAD 3D. <strong>WAJIB</strong> menyalin soal ke kertas fisik!</p>
+            <span class="gs-tag tag-siswa">SISWA</span>
+          </div>
+        </div>
+        <div class="guide-step-card">
+          <div class="gs-num c6">6</div>
+          <div class="gs-content">
+            <strong>Tunggu Semua Kelompok</strong>
+            <p>Kembali ke tempat duduk & tunggu. Belum boleh mulai di Inventor sampai semua kelompok dapat soal.</p>
+            <span class="gs-tag tag-all">SEMUA</span>
+          </div>
+        </div>
+        <div class="guide-step-card">
+          <div class="gs-num c7">7</div>
+          <div class="gs-content">
+            <strong>Mulai di Autodesk Inventor</strong>
+            <p>Setelah semua dapat soal, buat desain 3D sesuai spesifikasi dimensi di kertas masing-masing.</p>
+            <span class="gs-tag tag-siswa">SISWA</span>
+          </div>
+        </div>
+        <div class="guide-step-card">
+          <div class="gs-num c8">8</div>
+          <div class="gs-content">
+            <strong>Guru Nyalakan Timer</strong>
+            <p>Timer berjalan bersama. Waktu = waktu dasar + bonus waktu dari soal yang didapat kelompok.</p>
+            <span class="gs-tag tag-guru">GURU</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Bonus Waktu -->
+    <div class="scoring-wrap">
+      <div class="scoring-title">⏱️ Bonus Waktu per Soal</div>
+      <table class="scoring-table">
+        <thead>
+          <tr>
+            <th>KOTAK</th>
+            <th>NAMA SOAL</th>
+            <th>BONUS</th>
+            <th>TINGKAT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Kotak 1</td><td>Balok + Lubang Silinder</td><td><span class="bonus-chip">+1 mnt</span></td><td>⭐⭐</td></tr>
+          <tr><td>Kotak 2</td><td>Poros Bertingkat</td><td><span class="bonus-chip">+2 mnt</span></td><td>⭐⭐</td></tr>
+          <tr><td>Kotak 3</td><td>Kubus Berlubang Persegi</td><td><span class="bonus-chip">+2 mnt</span></td><td>⭐⭐⭐</td></tr>
+          <tr><td>Kotak 4</td><td>Silinder + Flange Cincin</td><td><span class="bonus-chip">+5 mnt</span></td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>Kotak 5</td><td>Bracket L (dua plat)</td><td><span class="bonus-chip">+3 mnt</span></td><td>⭐⭐⭐</td></tr>
+          <tr><td>Kotak 6</td><td>Cincin / Ring Gear</td><td><span class="bonus-chip">+5 mnt</span></td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>Kotak 7</td><td>Kerucut Pejal</td><td><span class="bonus-chip">+3 mnt</span></td><td>⭐⭐⭐</td></tr>
+          <tr><td>Kotak 8</td><td>Tabung + Setengah Bola</td><td><span class="bonus-chip">+1 mnt</span></td><td>⭐⭐</td></tr>
+          <tr><td>Kotak 9</td><td>Balok dengan Alur Segitiga</td><td><span class="bonus-chip">+5 mnt</span></td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>Kotak 10</td><td>Poros Lubang Aksial</td><td><span class="bonus-chip">+1 mnt</span></td><td>⭐⭐</td></tr>
+          <tr><td>Kotak 11</td><td>Prisma Segitiga Siku</td><td><span class="bonus-chip">+4 mnt</span></td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>Kotak 12</td><td>Blok + Tonjolan Silinder</td><td><span class="bonus-chip">+4 mnt</span></td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>Kotak 13</td><td>Frustum Kerucut</td><td><span class="bonus-chip">+3 mnt</span></td><td>⭐⭐⭐</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="start-btn-wrap">
+      <button class="btn-start-game" onclick="showPage('page3', document.querySelectorAll('.nav-tab')[2])">
+        🎮 Mulai Permainan → Buka Mystery Box
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3: GAME ===================== -->
+<div id="page3" class="page-section">
+  <div class="game-classroom">
+    <!-- Bunting -->
+    <div class="bunting">
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#FF6B9D;"></div>
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#9B59B6;"></div>
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#FF6B9D;"></div>
+      <div class="bunting-flag" style="background:#FF7C2A;"></div>
+      <div class="bunting-flag" style="background:#FFD93D;"></div>
+      <div class="bunting-flag" style="background:#6BCB77;"></div>
+      <div class="bunting-flag" style="background:#4D96FF;"></div>
+      <div class="bunting-flag" style="background:#9B59B6;"></div>
+    </div>
+
+    <!-- Rules strip -->
+    <div class="rules-strip">
+      <div class="rules-strip-title">📜 Mystery Object Berbasis Open The Box — CAD 3D by Rakhmat Witdiyanto</div>
+      <div class="rules-row-list">
+        <div class="rule-pill"><div class="rn">1.</div><div>Siswa membentuk 13 kelompok, setiap kelompok minimal 2 orang.</div></div>
+        <div class="rule-pill"><div class="rn">2.</div><div>Setiap Kelompok menyerahkan kertas nama kepada guru.</div></div>
+        <div class="rule-pill"><div class="rn">3.</div><div>Guru mengacak kertas untuk menunjuk kelompok maju.</div></div>
+        <div class="rule-pill"><div class="rn">4.</div><div>Perwakilan maju dan memilih kotak di layar.</div></div>
+        <div class="rule-pill"><div class="rn">5.</div><div>Buka kotak → tampil soal CAD. WAJIB salin ke kertas.</div></div>
+        <div class="rule-pill"><div class="rn">6.</div><div>Tunggu sampai semua kelompok mendapat kotak.</div></div>
+        <div class="rule-pill"><div class="rn">7.</div><div>Buat desain 3D pada Inventor sesuai soal yang didapat.</div></div>
+        <div class="rule-pill"><div class="rn">8.</div><div>Guru menyalakan timer sebagai acuan pengerjaan.</div></div>
+      </div>
+    </div>
+
+    <!-- Group selector bar -->
+    <div class="group-bar">
+      <div class="group-select-wrap">
+        <span>👥 Pilih Kelompok:</span>
+        <select id="groupSelect"></select>
+      </div>
+      <div class="group-status" id="groupStatusText">🎲 Siap memilih kotak</div>
+      <button class="btn-reset-game" id="masterResetBtn">⟳ RESET SEMUA (Guru)</button>
+    </div>
+
+    <!-- "Tap one to open" -->
+    <div class="tap-label">Tap one to open</div>
+
+    <!-- 13 Boxes Grid -->
+    <div class="game-box-grid" id="game-grid"></div>
+
+    <div class="legend-bar">
+      <span>🎁 Kotak tersedia</span>
+      <span>🔒 Sudah diambil kelompok lain</span>
+      <span>✨ Setiap kelompok HANYA 1 kotak</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="essayModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📦 Kotak Soal — Essay Teknik 3D</h3>
+      <button class="close-modal" id="closeModalBtn">✕</button>
+    </div>
+    <div class="modal-body" id="modalBodyContent"></div>
+  </div>
+</div>
+
+<script>
+  function showPage(pageId, tabEl) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    tabEl.classList.add('active');
+  }
+
+  const QUESTIONS = [
+    { id:0, title:"Balok + Lubang Silinder", spec:["As roda panjang 100 mm diameter ke-1 20 mm sepanjang 30 mm, diameter ke-2 40 mm sepanjang 40 mm, diameter ke-3 50 mm sepanjang 30mm. dilubangi 10 mm sepanjang 20 mm"], question:"⏱️ Tambahan waktu 1 menit" },
+    { id:1, title:"Poros Bertingkat", spec:["Panjang 100 mm Lebar 100 mm Tinggi 30 mm di tengah extrude lingkaran diameter 30mm tinggi 40 mm. extrudnya di lubangi sedalam 10 mm diameter 15 mm"], question:"⏱️ Tambahan waktu 2 menit" },
+    { id:2, title:"Kubus Berlubang Persegi", spec:["Panjang 100 mm Lebar 100 mm Tinggi 50 mm, ditengah cut Panjang 50 mm Lebar 50mm di cut sedalam 20 mm, di tengah dilubangi diameter 30 mm"], question:"⏱️ Tambahan waktu 2 menit" },
+    { id:3, title:"Silinder + Flange Cincin", spec:["Panjang 200mm Lebar 150 mm Tinggi 40 mm setiap sudut di fillet 8 mm dan setiap sudut dikasih lubang diameter 40 mm dengan masing masing jarak 10mm"], question:"⏱️ Tambahan waktu 5 menit" },
+    { id:4, title:"Bracket L (dua plat)", spec:["As roda Panjang 150 mm diameter ke-1 20 mm sepanjang 25 mm, diameter ke-2 30 mm sepanjang 25 mm, diameter ke-3 40 mm sepanjang 40mm, diameter ke-4 60 mm sepanjang 60 mm. di kasih lubang 10 mm"], question:"⏱️ Tambahan waktu 3 menit" },
+    { id:5, title:"Cincin / Ring Gear", spec:["Panjang 150 mm Lebar 150 mm Tinggi 30 mm setiap sudut diberi pilar kotak dengan panjang 40 mm lebar 40 mm tinggi 60 mm dan pilar kotak di tengah dengan dimensi yang sama"], question:"⏱️ Tambahan waktu 5 menit" },
+    { id:6, title:"Kerucut Pejal", spec:["Panjang 100 mm Lebar 100 mm Tinggi 40 mm di setiap sudut terdapat 4 pilar berbentuk silinder dengan diameter 35 mm tinggi 50 mm"], question:"⏱️ Tambahan waktu 3 menit" },
+    { id:7, title:"Tabung + Setengah Bola", spec:["As roda Panjang 100 mm diameter ke-1 30 mm sepanjang 20 mm, diameter ke-2 40 mm sepanjang 60 mm, diameter ke-3 20mm sepanjang 20mm, sisi satu dilubangi 10 mm sedalam 20 mm, sisi satu dilubangi 8 mm sedalam 20 mm"], question:"⏱️ Tambahan waktu 1 menit" },
+    { id:8, title:"Balok dengan Alur Segitiga", spec:["Buatlah 3D persegi PxL bebas, ditengah ada silinder diameter bebas sepanjang 40 mm, dalam 40 mm terdapat 2 ukuran berbeda pada silindernya"], question:"⏱️ Tambahan waktu 5 menit" },
+    { id:9, title:"Poros Lubang Aksial", spec:["Buatlah 3D persegi PxL bebas tinggi 30 mm, di setiap sudut ada pilar ukuran dan tinggi bebas jumlah pilar 5 (4 di setiap sudut 1 di tengah)"], question:"⏱️ Tambahan waktu 1 menit" },
+    { id:10, title:"Prisma Segitiga Siku", spec:["Buatlah 3D persegi PxL tinggi 20 mm, di tengah ada pilar berbentuk silinder berjumlah 3 dengan jarak bebas dan ukuran bebas, ketiga pilar ukuran berbeda"], question:"⏱️ Tambahan waktu 4 menit" },
+    { id:11, title:"Blok + Tonjolan Silinder", spec:["Panjang 100 mm Lebar 200 mm Tinggi 30 mm di tengah terdapat 3 pilar (2 pilar berbentuk persegi 2 pilar berbentuk silinder, tinggi 30mm ukuran bebas)"], question:"⏱️ Tambahan waktu 4 menit" },
+    { id:12, title:"Frustum Kerucut", spec:["Buatlah 3D PxL bebas setiap sudut samping di fillet (ukuran bebas), ditengah terdapat 3 lubang dengan kedalaman dan ukuran yang berbeda"], question:"⏱️ Tambahan 3 menit" }
+  ];
+
+  const GROUPS = [
+    "Kelompok 1 - Alpha","Kelompok 2 - Bravo","Kelompok 3 - Charlie","Kelompok 4 - Delta",
+    "Kelompok 5 - Echo","Kelompok 6 - Foxtrot","Kelompok 7 - Golf","Kelompok 8 - Hotel",
+    "Kelompok 9 - India","Kelompok 10 - Juliet","Kelompok 11 - Kilo","Kelompok 12 - Lima",
+    "Kelompok 13 - Mike"
+  ];
+
+  const BOX_COLORS = [
+    'linear-gradient(160deg, #FF8C42, #FF6B1A)',
+    'linear-gradient(160deg, #FFD93D, #FFB800)',
+    'linear-gradient(160deg, #6BCB77, #4CAF50)',
+    'linear-gradient(160deg, #4D96FF, #2979FF)',
+    'linear-gradient(160deg, #FF6B9D, #E91E8C)',
+    'linear-gradient(160deg, #FF8C42, #FF6B1A)',
+    'linear-gradient(160deg, #FFD93D, #FFB800)',
+    'linear-gradient(160deg, #6BCB77, #4CAF50)',
+    'linear-gradient(160deg, #4D96FF, #2979FF)',
+    'linear-gradient(160deg, #FF6B9D, #E91E8C)',
+    'linear-gradient(160deg, #FF8C42, #FF6B1A)',
+    'linear-gradient(160deg, #FFD93D, #FFB800)',
+    'linear-gradient(160deg, #9B59B6, #7B2FBE)',
+  ];
+
+  let boxesTaken = new Array(13).fill(false);
+  let boxOwner = new Array(13).fill(null);
+  let groupBoxMap = new Array(13).fill(null);
+
+  function loadState() {
+    try {
+      const bt = localStorage.getItem("mb3d_taken");
+      const bo = localStorage.getItem("mb3d_owner");
+      const gm = localStorage.getItem("mb3d_groupmap");
+      if(bt) boxesTaken = JSON.parse(bt);
+      if(bo) boxOwner = JSON.parse(bo);
+      if(gm) groupBoxMap = JSON.parse(gm);
+      if(boxesTaken.length!==13) boxesTaken=new Array(13).fill(false);
+      if(boxOwner.length!==13) boxOwner=new Array(13).fill(null);
+      if(groupBoxMap.length!==13) groupBoxMap=new Array(13).fill(null);
+    } catch(e) {}
+  }
+
+  function saveState() {
+    localStorage.setItem("mb3d_taken", JSON.stringify(boxesTaken));
+    localStorage.setItem("mb3d_owner", JSON.stringify(boxOwner));
+    localStorage.setItem("mb3d_groupmap", JSON.stringify(groupBoxMap));
+  }
+
+  function renderGroupSelect() {
+    const sel = document.getElementById("groupSelect");
+    sel.innerHTML = "";
+    GROUPS.forEach((g,i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = g;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderBoxes() {
+    const grid = document.getElementById("game-grid");
+    grid.innerHTML = "";
+    for(let i=0; i<13; i++){
+      const taken = boxesTaken[i];
+      const card = document.createElement("div");
+      card.className = "otb-card" + (taken ? " taken" : "");
+      card.style.background = BOX_COLORS[i];
+      if(taken) {
+        card.style.background = 'linear-gradient(160deg, #B0BEC5, #90A4AE)';
+        card.innerHTML = `<div class="card-num">🔒</div><div class="card-taken-label">${(boxOwner[i]||"").substring(0,14)}</div>`;
+      } else {
+        card.innerHTML = `<div class="card-num">${i+1}</div>`;
+        card.addEventListener("click", (e) => { e.stopPropagation(); handleBoxClick(i); });
+      }
+      grid.appendChild(card);
+    }
+    updateStatus();
+  }
+
+  function updateStatus() {
+    const idx = parseInt(document.getElementById("groupSelect").value, 10);
+    const el = document.getElementById("groupStatusText");
+    const taken = groupBoxMap[idx];
+    if(taken !== null && taken >= 0) {
+      el.textContent = `🔒 Sudah ambil Kotak ${taken+1}`;
+      el.style.background = "#FFF3CD";
+      el.style.color = "#856404";
+    } else {
+      el.textContent = "🎲 Siap memilih kotak";
+      el.style.background = "#D4EDDA";
+      el.style.color = "#155724";
+    }
+  }
+
+  function handleBoxClick(boxId) {
+    const gIdx = parseInt(document.getElementById("groupSelect").value, 10);
+    const gName = GROUPS[gIdx];
+    if(groupBoxMap[gIdx] !== null) {
+      alert(`⚠️ ${gName} sudah mengambil Kotak ${groupBoxMap[gIdx]+1}!\nSetiap kelompok hanya boleh 1 kotak.`);
+      return;
+    }
+    if(boxesTaken[boxId]) {
+      alert(`❌ Kotak ${boxId+1} sudah diambil oleh ${boxOwner[boxId]}.\nPilih kotak lain!`);
+      return;
+    }
+    boxesTaken[boxId] = true;
+    boxOwner[boxId] = gName;
+    groupBoxMap[gIdx] = boxId;
+    saveState();
+    renderBoxes();
+    openModal(boxId, gName);
+  }
+
+  function openModal(boxId, gName) {
+    const soal = QUESTIONS[boxId];
+    const body = document.getElementById("modalBodyContent");
+    body.innerHTML = `
+      <div class="modal-group-tag">🎯 ${gName} · Kotak ${boxId+1} — ${soal.title}</div>
+      <div class="spec-block">
+        ${soal.spec.map(s=>`📐 ${s}`).join('<br>')}
+      </div>
+      <div class="bonus-label">${soal.question}</div>
+      <textarea class="modal-textarea" id="essayInput" rows="4" placeholder="Catat soal ke kertas fisik terlebih dahulu!&#10;Area ini opsional untuk draft digital . . ."></textarea>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+      <div class="modal-buttons">
+        <button class="btn-modal-cancel" id="cancelBtn">Tutup & Catat ke Kertas</button>
+        <button class="btn-modal-submit" id="submitBtn">💾 Simpan Arsip Digital</button>
+      </div>
+      <p style="font-size:0.7rem; color:#888; margin-top:10px; font-weight:600;">✅ Setelah menyalin soal ke kertas, TUNGGU kelompok lain. Guru akan mulai timer bersama.</p>
+    `;
+    const modal = document.getElementById("essayModal");
+    modal.classList.add("active");
+
+    document.getElementById("cancelBtn").onclick = () => modal.classList.remove("active");
+    document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("active");
+    modal.addEventListener("click", e => { if(e.target===modal) modal.classList.remove("active"); });
+
+    document.getElementById("submitBtn").onclick = () => {
+      const ans = document.getElementById("essayInput").value.trim();
+      const fb = document.getElementById("feedbackMsg");
+      if(!ans) {
+        fb.textContent = "⚠️ Tulis di kertas sesuai aturan! Isi digital opsional namun kosong tidak disarankan.";
+        fb.style.display = "block"; fb.style.background = "#FFF3CD"; fb.style.color = "#856404";
+        return;
+      }
+      let essays = JSON.parse(localStorage.getItem("mb3d_essays")||"{}");
+      essays[`${gName}_box${boxId}`] = { answer: ans, time: new Date().toLocaleString() };
+      localStorage.setItem("mb3d_essays", JSON.stringify(essays));
+      fb.textContent = "✓ Tersimpan sebagai arsip! Jangan lupa catat di kertas juga ya.";
+      fb.style.display = "block"; fb.style.background = "#D4EDDA"; fb.style.color = "#155724";
+      setTimeout(() => modal.classList.remove("active"), 1500);
+    };
+  }
+
+  function masterReset() {
+    if(confirm("⚠️ RESET TOTAL PERMAINAN!\n\nSemua kotak terbuka kembali, semua kelompok kehilangan pilihan kotak.\n\nYakin?")) {
+      boxesTaken.fill(false);
+      boxOwner.fill(null);
+      groupBoxMap.fill(null);
+      saveState();
+      renderBoxes();
+      alert("✅ Reset berhasil! 13 kotak tersedia kembali untuk semua kelompok.");
+    }
+  }
+
+  function init() {
+    loadState();
+    renderGroupSelect();
+    renderBoxes();
+    document.getElementById("groupSelect").addEventListener("change", () => { renderBoxes(); });
+    document.getElementById("masterResetBtn").addEventListener("click", masterReset);
+  }
+
+  init();
+</script>
+</body>
+</html>
